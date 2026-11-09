@@ -1,2 +1,0 @@
-# drishtikothari.github.io
-
