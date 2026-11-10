@@ -38,3 +38,9 @@ body{
     background-repeat:no-repeat
     background-size:cover
 }
+
+a{
+    color:rgb(235, 8, 8)
+    text-decoration: none;
+    background color: rgb(0, 0, 0)
+}
