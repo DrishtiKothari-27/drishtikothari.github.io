@@ -6,7 +6,7 @@ h1{
 }
 
 p{
-    color:antiquewhite
+    color:rgb(178, 104, 7)
     background-color:blue
     font-size:5vh;
     text-align:center;
@@ -29,7 +29,7 @@ p{
 }
 
 body{
-    background-image: url
+    background-image:url("../Assets/montreal-skyline.webp")
     background-repeat:no-repeat
     background-size:cover
 }
