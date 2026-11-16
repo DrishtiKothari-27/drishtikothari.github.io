@@ -42,5 +42,6 @@ body{
 a{
     color:rgb(235, 8, 8)
     text-decoration: none;
-    background color: rgb(0, 0, 0)
+    background color: purple (128, 0, 128)
+    padding: 10px 20px 10px 20px;
 }
