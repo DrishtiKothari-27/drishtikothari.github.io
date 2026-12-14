@@ -1,0 +1,47 @@
+h1{
+    color:rgb(235, 8, 8)
+    background-color: rgb(0, 0, 0)
+    font-size:5vh;
+    text-align:center;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+p{
+    color:rgb(178, 104, 7)
+    background-color:blue
+    font-size:5vh;
+    text-align:center;
+}
+
+#heading-one{
+    color:antiquewhite;
+    background-color: rgb(0, 0, 0)
+   font-size:5vh;
+    text-align:center;
+font-family: 'Courier New', Courier, monospace;
+}
+
+.text-color-yellow{
+    color:yellow;
+}
+
+.primary-color{
+    color:blue;
+}
+
+.primary-color-background{
+    background-color:rgb(14, 16, 1);
+}
+
+body{
+    background-image:url("../Assets/IMG/montreal-skyline.webp")
+    background-repeat:no-repeat
+    background-size:cover
+}
+
+a{
+    color:rgb(235, 8, 8)
+    text-decoration: none;
+    background color: purple (128, 0, 128)
+    padding: 10px 20px 10px 20px;
+}
