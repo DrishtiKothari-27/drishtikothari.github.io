@@ -1,0 +1,555 @@
+
+:root{
+  /* Brand palette — from the Drishti Kothari brand kit */
+  --site-primary: #B0125B; /* EDIT: Primary colour "Raspberry"; buttons, links, accent bars, active dots */
+  --site-primary-hover: #8E0E4A; /* EDIT: "Raspberry Dark"; hover colour for buttons and links */
+  --site-primary-active: #6F0B3A; /* EDIT: pressed/selected primary button colour (a step darker than Raspberry Dark) */
+  --site-primary-rgb: 176, 18, 91; /* EDIT: RGB channels matching --site-primary; opacity backgrounds, borders and focus effects */
+  --site-primary-hover-rgb: 142, 14, 74; /* EDIT: RGB channels matching --site-primary-hover */
+  --site-primary-soft: #FCE4F0; /* EDIT: Tertiary colour "Petal"; current-role highlight, shaded surfaces */
+  --site-sticky: #F7A8D0; /* EDIT: "Sticky"; decoration only (photo frame, hero glow, links on dark). Never put white text on it */
+  --site-sticky-rgb: 247, 168, 208; /* EDIT: RGB channels matching --site-sticky */
+  --site-secondary: #2A1520; /* EDIT: Secondary colour "Plum Ink"; headings, body text, secondary buttons, contact section */
+  --site-secondary-hover: #3D2030; /* EDIT: hover state for secondary buttons and links */
+  --site-secondary-active: #1C0D15; /* EDIT: pressed/selected secondary buttons */
+  --site-secondary-rgb: 42, 21, 32; /* EDIT: RGB channels matching --site-secondary; shadows and translucent utilities */
+
+
+/* Fonts and sizing — from the brand type scale (1rem = 16px) */
+  --site-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; /* EDIT: Inter; body text, small text and buttons */
+  --site-heading-font: "DM Serif Display", Georgia, "Times New Roman", serif; /* EDIT: DM Serif Display; Display, H1-H6 numbers and navbar brand */
+  --site-subheading-font: var(--site-font); /* EDIT: font for H3–H6 (brand: Inter Semi Bold) */
+  --site-base-size: 1.0625rem; /* EDIT: P — Inter Regular 17px */
+  --site-small-size: 0.875rem; /* EDIT: Small — Inter Regular 14px; dates, places, captions */
+  --site-button-size: 1rem; /* EDIT: Button — Inter Semi Bold 16px */
+  --site-line-height: 1.65; /* EDIT: body paragraph line spacing */
+  --site-display-size: clamp(2.5rem, 6vw, 3.5rem); /* EDIT: Display — DM Serif Display 56px (hero greeting); shrinks on phones */
+  --site-number-size: clamp(2.25rem, 4.5vw, 3rem); /* EDIT: Number — DM Serif Display 48px (.site-number stats) */
+  --site-h1-size: var(--site-display-size); /* EDIT: H1 heading size; uses the Display size */
+  --site-h2-size: clamp(1.875rem, 3vw, 2.25rem); /* EDIT: H2 — DM Serif Display 36px (section titles) */
+  --site-h3-size: 1.25rem; /* EDIT: H3 — Inter Semi Bold 20px (case study, role and degree titles) */
+  --site-h4-size: 1.125rem; /* EDIT: H4 heading size (Inter Semi Bold 18px) */
+  --site-h5-size: 1.125rem; /* EDIT: H5 heading size (Inter Semi Bold 18px; carousel captions) */
+  --site-h6-size: 1rem; /* EDIT: H6 heading size (Inter Semi Bold 16px) */
+  --site-heading-weight: 400; /* EDIT: Display/H1/H2 weight; DM Serif Display only ships 400 */
+  --site-subheading-weight: 600; /* EDIT: H3–H6 weight; Inter Semi Bold */
+  --site-button-weight: 600; /* EDIT: button label weight; Inter Semi Bold */
+
+
+/* Layout and surfaces */
+  --site-radius: 0.75rem; /* EDIT: rounded corners on buttons, form fields, dropdowns, list items and captions */
+  --site-radius-lg: 1.25rem; /* EDIT: rounded corners on cards, carousel, hero photo and modals */
+  --site-radius-pill: 999px; /* EDIT: fully rounded shape for the download button and contact links */
+  --site-control-padding-y: 0.6rem; /* EDIT: vertical padding inside buttons */
+  --site-control-padding-x: 1.25rem; /* EDIT: horizontal padding inside buttons */
+  --site-section-spacing: 5.5rem; /* EDIT: top/bottom padding on every page section */
+  --site-nav-height: 4.5rem; /* EDIT: sticky navbar height; also offsets anchor jumps so titles aren't hidden */
+  --site-shadow: 0 0.25rem 1rem rgba(var(--site-secondary-rgb), 0.06); /* EDIT: resting shadow for cards and list items */
+  --site-shadow-lg: 0 1rem 2.5rem rgba(var(--site-secondary-rgb), 0.13); /* EDIT: larger shadow for hover states, hero photo and carousel */
+  --site-focus-ring: rgba(var(--site-primary-rgb), 0.25); /* EDIT: keyboard-focus glow on fields, pagination and controls */
+  --site-transition: 0.25s ease; /* EDIT: speed of hover lifts and colour changes */
+
+  */
+.navbar { --bs-navbar-brand-color: var(--site-heading); --bs-navbar-brand-hover-color: var(--site-primary); 
+  background-color: rgba(15, 23, 42, 0.8); /* Dark slate with 80% opacity */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); /* Safari support */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+}
+.navbar-brand { font-family: var(--site-heading-font); font-weight: var(--site-heading-weight); }
+/* Light navbar links: normal, hover and active colours from Section A. */
+.navbar-light, .navbar[data-bs-theme="light"] {
+  --bs-navbar-color: var(--site-text);
+  --bs-navbar-hover-color: var(--site-primary);
+  --bs-navbar-active-color: var(--site-primary);
+}
+.nav { --bs-nav-link-color: var(--site-text); --bs-nav-link-hover-color: var(--site-primary); }
+.nav-link:hover, .nav-link:focus { color: var(--site-link-hover); }
+.nav-pills { --bs-nav-pills-border-radius: var(--site-radius); }
+/* Active pill navigation: primary background. */
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link { background-color: var(--site-primary); }
+.nav-tabs .nav-link.active { color: var(--site-primary); }
+
+/* Cards: surface background, border colour and large corner radius. */
+.card {
+  --bs-card-bg: var(--site-surface);
+  --bs-card-border-color: var(--site-border);
+  --bs-card-border-radius: var(--site-radius-lg);
+  --bs-card-inner-border-radius: calc(var(--site-radius-lg) - 1px);
+}
+.card-header { background-color: var(--site-surface-muted); }
+
+/* List groups: surface, border and selected item primary highlight (Section K softens it for the timeline). */
+.list-group {
+  --bs-list-group-bg: var(--site-surface);
+  --bs-list-group-color: var(--site-text);
+  --bs-list-group-border-color: var(--site-border);
+  --bs-list-group-border-radius: var(--site-radius);
+  --bs-list-group-action-hover-bg: var(--site-surface);
+  --bs-list-group-action-hover-color: var(--site-text);
+  --bs-list-group-action-active-bg: var(--site-surface-muted);
+  --bs-list-group-active-bg: var(--site-primary);
+  --bs-list-group-active-border-color: var(--site-primary);
+}
+
+*/
+.site-section { padding-block: var(--site-section-spacing); }
+.site-surface { background-color: var(--site-surface-muted); }
+.site-shadow { box-shadow: var(--site-shadow); }
+.site-shadow-lg { box-shadow: var(--site-shadow-lg); }
+.site-radius-lg { border-radius: var(--site-radius-lg); }
+
+/* Big stat numbers (brand "Number" style): DM Serif Display 48px in Raspberry. Use as <p class="site-number">30%</p>. */
+.site-number {
+  font-family: var(--site-heading-font);
+  font-weight: var(--site-heading-weight);
+  font-size: var(--site-number-size);
+  line-height: 1;
+  color: var(--site-primary);
+}
+/* Optional footer style: background, muted text and top border. */
+.site-footer {
+  background-color: var(--site-surface-muted);
+  color: var(--site-text-muted);
+  border-top: 1px solid var(--site-border);
+}
+
+*/
+.site-section { padding-block: var(--site-section-spacing); }
+.site-surface { background-color: var(--site-surface-muted); }
+.site-shadow { box-shadow: var(--site-shadow); }
+.site-shadow-lg { box-shadow: var(--site-shadow-lg); }
+.site-radius-lg { border-radius: var(--site-radius-lg); }
+/* Big stat numbers (brand "Number" style): DM Serif Display 48px in Raspberry. Use as <p class="site-number">30%</p>. */
+.site-number {
+  font-family: var(--site-heading-font);
+  font-weight: var(--site-heading-weight);
+  font-size: var(--site-number-size);
+  line-height: 1;
+  color: var(--site-primary);
+}
+/* Optional footer style: background, muted text and top border. */
+.site-footer {
+  background-color: var(--site-surface-muted);
+  color: var(--site-text-muted);
+  border-top: 1px solid var(--site-border);
+}
+
+/* K1. Page rhythm: spacing, dividers and section titles shared by every section. */
+html { scroll-behavior: smooth; }
+img { max-width: 100%; }
+section {
+  padding-block: var(--site-section-spacing);
+  scroll-margin-top: var(--site-nav-height); /* anchor links land below the sticky navbar */
+}
+section + section { border-top: 1px solid var(--site-border); }
+/* Section title accent bar under every h2 except the hero greeting. EDIT HERE: width/height of the bar. */
+section:not([id="hero section"]) h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.85rem;
+  border-radius: var(--site-radius-pill);
+  background-color: var(--site-primary);
+}
+/* Intro sentence under each section title. */
+section h2 + p {
+  max-width: 60ch;
+  margin-top: 1.25rem;
+  margin-bottom: 2.25rem;
+  color: var(--site-text-muted);
+  font-size: var(--site-base-size);
+}
+
+/* navigation bar */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  min-height: var(--site-nav-height);
+  padding-block: 0.75rem;
+  background-color: #F7A8D0; /* Dark slate with 80% opacity */
+  border-bottom: 1px solid var(--site-border);
+}
+.site-nav .container-fluid {
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  gap: 0.5rem;
+}
+.site-nav .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--site-heading-font);
+  font-weight: var(--site-heading-weight);
+  font-size: 1.5rem;
+  color: var(--site-heading);
+}
+.site-nav .navbar-brand img { object-fit: contain; }
+.site-nav .nav-link {
+  position: relative;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--site-text);
+}
+/* Underline that grows on hover/focus. EDIT HERE: 2px thickness. */
+.site-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: var(--site-radius-pill);
+  background-color: var(--site-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--site-transition);
+}
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible { color: var(--site-primary); }
+.site-nav .nav-link:hover::after,
+.site-nav .nav-link:focus-visible::after { transform: scaleX(1); }
+
+/* Hero section*/
+[id="hero section"] {
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(var(--site-sticky-rgb), 0.35), transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(var(--site-sticky-rgb), 0.18), transparent 45%);
+}
+[id="hero section"] h2 {
+  font-size: var(--site-display-size); /* brand Display: 56px */
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+[id="hero section"] p {
+  max-width: 40ch;
+  font-size: var(--site-base-size);
+  line-height: var(--site-line-height);
+  color: var(--site-text);
+}
+/* Photo: portrait crop with an offset frame in Sticky (decoration only) */
+[id="hero section"] img {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--site-radius-lg);
+  background-color: var(--site-surface-muted);
+  box-shadow: 1rem 1rem 0 var(--site-sticky), var(--site-shadow-lg);
+  margin-bottom: 2.5rem !important;
+}
+/* Tablet and up: two-column layout (text left, photo right) replaces the float. */
+@media (min-width: 768px) {
+  [id="hero section"] .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas:
+      "title photo"
+      "intro photo";
+    align-content: center;
+    column-gap: clamp(2rem, 6vw, 5rem);
+  }
+  [id="hero section"] h2 { grid-area: title; align-self: end; }
+  [id="hero section"] p { grid-area: intro; align-self: start; }
+  [id="hero section"] img {
+    grid-area: photo;
+    justify-self: end;
+    width: 100%;
+    margin: 0 1rem 1rem 0 !important;
+  }
+}
+
+/* Case Study Cards */
+#work .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+  gap: 1.75rem;
+}
+#work .container > h2,
+#work .container > p { grid-column: 1 / -1; }
+#work .container > h2 { margin-bottom: 0; }
+#work .container > p { margin-top: -0.5rem; margin-bottom: 0.5rem; } /* cancels part of the grid gap so spacing matches Experience */
+/* !important is needed here to override the inline max-width: 540px on each card. */
+#work .card {
+  max-width: none !important;
+  margin-bottom: 0 !important;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: var(--site-shadow);
+  transition: transform var(--site-transition), box-shadow var(--site-transition), border-color var(--site-transition);
+}
+#work .card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--site-shadow-lg);
+  border-color: rgba(var(--site-primary-rgb), 0.35);
+}
+#work .card .row { height: 100%; }
+#work .card img {
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  object-fit: cover;
+  background-color: var(--site-surface-muted);
+}
+#work .card-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+}
+#work .card-title { margin-bottom: 0.6rem; }
+#work .card-text { color: var(--site-text); }
+#work .card-text small { font-size: var(--site-small-size); color: var(--site-text-muted); } /* brand Small */
+
+/* Download PDF link (.download-btn): pill button with arrow icon. EDIT HERE: swap the "↓" glyph. */
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: var(--site-control-padding-y) var(--site-control-padding-x);
+  border-radius: var(--site-radius-pill);
+  background-color: var(--site-primary);
+  color: #fff;
+  font-size: var(--site-button-size);
+  font-weight: var(--site-button-weight);
+  text-decoration: none;
+  transition: background-color var(--site-transition), transform var(--site-transition);
+}
+.download-btn::after { content: "↓"; transition: transform var(--site-transition); }
+.download-btn:hover,
+.download-btn:focus-visible { background-color: var(--site-primary-hover); color: #fff; }
+.download-btn:hover::after { transform: translateY(2px); }
+.download-btn:active { background-color: var(--site-primary-active); transform: scale(0.98); }
+
+/* K5. Experience and Education: list groups restyled as a stack of timeline cards. */
+#experience .list-group,
+#Education .list-group { gap: 0.9rem; }
+#experience .list-group-item,
+#Education .list-group-item {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius) !important;
+  box-shadow: var(--site-shadow);
+  transition: transform var(--site-transition), border-color var(--site-transition), box-shadow var(--site-transition);
+}
+/* Undo Bootstrap's joined-list borders so every item is a separate card. */
+#experience .list-group-item + .list-group-item,
+#Education .list-group-item + .list-group-item {
+  border-top-width: var(--bs-list-group-border-width);
+  margin-top: 0;
+}
+#experience .list-group-item-action:hover,
+#Education .list-group-item-action:hover {
+  transform: translateX(4px);
+  border-color: rgba(var(--site-primary-rgb), 0.4);
+  box-shadow: var(--site-shadow-lg);
+}
+/* Title row: role/degree on the left, dates on the right; wraps on small screens. */
+#experience .list-group-item .d-flex,
+#Education .list-group-item .d-flex {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+#experience .list-group-item h5,
+#Education .list-group-item h5 { margin-bottom: 0.35rem !important; font-size: var(--site-h3-size); } /* brand H3 */
+#experience .list-group-item .d-flex small,
+#Education .list-group-item .d-flex small {
+  font-size: var(--site-small-size); /* brand Small */
+  white-space: nowrap;
+  color: var(--site-text-muted);
+}
+/* Organisation line under each role. */
+#experience .list-group-item > small {
+  font-size: var(--site-small-size);
+  font-weight: 500;
+  color: var(--site-text-muted);
+}
+/* Current role/degree (.active): soft tint with a primary edge instead of a solid fill. EDIT HERE: 4px edge width. */
+#experience .list-group-item.active,
+#Education .list-group-item.active {
+  background-color: var(--site-primary-soft);
+  border-color: rgba(var(--site-primary-rgb), 0.3);
+  color: var(--site-text);
+  box-shadow: inset 4px 0 0 var(--site-primary), var(--site-shadow);
+}
+#experience .list-group-item.active h5,
+#Education .list-group-item.active h5 { color: var(--site-heading); }
+#experience .list-group-item.active .d-flex small,
+#Education .list-group-item.active .d-flex small { color: var(--site-primary-hover); }
+#experience .list-group-item.active > small { color: var(--site-primary-hover); }
+#experience .list-group-item:focus-visible,
+#Education .list-group-item:focus-visible { outline: 2px solid var(--site-primary); outline-offset: 3px; }
+
+  
+
+/* Side Quests ("side quests"): rounded photo carousel with frosted captions. */
+.carousel-wrapper {
+  position: relative;
+  max-width: 800px; /* Adjust to fit your page */
+  margin: 0 auto;
+}
+
+.gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  border-radius: 8px;
+  
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  scrollbar-width: none; /* Firefox */
+}
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 100%;
+  height: 450px; /* Fixed height keeps all slides uniform */
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Crops edges neatly instead of squishing the image */
+  display: block;
+}
+
+/* Styling for the bottom navigation dots */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.carousel-dots a {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #ccc;
+  transition: background-color 0.2s;
+}
+
+.carousel-dots a:hover,
+.carousel-dots a:focus {
+  background-color: #333;
+}
+
+
+
+[id="side quests"] {
+  margin-top: calc(var(--site-section-spacing) - 0.9rem);
+  padding-block: var(--site-section-spacing) 0;
+  border-top: 1px solid var(--site-border);
+}
+#carouselExampleDark {
+  --bs-carousel-indicator-active-bg: var(--site-primary);
+  --bs-carousel-caption-color: var(--site-text);
+  overflow: hidden;
+  border-radius: var(--site-radius-lg);
+  box-shadow: var(--site-shadow-lg);
+  background-color: var(--site-surface-muted);
+}
+/* Slides: fixed 16:9 crop so photos of different sizes line up. EDIT HERE: aspect-ratio and max-height. */
+#carouselExampleDark .carousel-item img {
+  aspect-ratio: 16 / 9;
+  max-height: 34rem;
+  object-fit: cover;
+}
+#carouselExampleDark .carousel-caption {
+  left: 1.5rem;
+  right: auto;
+  bottom: 3.25rem;
+  max-width: 26rem;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  color: var(--site-text);
+  background-color: rgba(var(--site-body-bg-rgb), 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: var(--site-radius);
+  box-shadow: var(--site-shadow);
+}
+#carouselExampleDark .carousel-caption h5 { margin-bottom: 0.25rem; color: var(--site-heading); }
+#carouselExampleDark .carousel-caption p { margin-bottom: 0; font-size: var(--site-small-size); line-height: 1.5; color: var(--site-text-muted); }
+/* Indicators: small round dots; active dot uses primary. */
+#carouselExampleDark .carousel-indicators [data-bs-target] {
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-inline: 0.3rem;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--site-heading);
+}
+#carouselExampleDark .carousel-indicators .active { background-color: var(--site-primary); }
+/* Prev/next arrows: round cream buttons centred on each side. */
+  .carousel-arrow { width: 2.5rem; height: 2.5rem; }
+  .carousel-arrow.prev { left: 0.5rem; }
+  .carousel-arrow.next { right: 0.5rem; } {
+  top: 50%;
+  bottom: auto;
+  width: 3rem;
+  height: 3rem;
+  margin-inline: 1rem;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background-color: rgba(var(--site-body-bg-rgb), 0.85);
+  box-shadow: var(--site-shadow);
+  filter: none; /* Bootstrap's dark filter would invert the cream button; it is applied to the arrow icon below instead */
+  opacity: 0.9;
+  transition: opacity var(--site-transition), background-color var(--site-transition);
+}
+#carouselExampleDark .carousel-control-prev:hover,
+#carouselExampleDark .carousel-control-next:hover { opacity: 1; background-color: rgba(var(--site-body-bg-rgb), 1); }
+#carouselExampleDark .carousel-control-prev-icon,
+#carouselExampleDark .carousel-control-next-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  filter: invert(1) grayscale(100); /* turns Bootstrap's white arrow dark */
+}
+/* K7. Contact: Plum Ink closing band with pill-shaped contact links.
+   Links and accents use Sticky here: Raspberry on Plum Ink is too low-contrast to read (2.5:1). */
+#contact {
+  background-color: var(--site-secondary);
+  color: rgba(255, 255, 255, 0.75);
+  border-top: 0;
+}
+#contact h2 { color: #fff; }
+#contact h2::after { background-color: var(--site-sticky); }
+#contact h2 + p { color: rgba(255, 255, 255, 0.7); }
+#contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#contact li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--site-radius-pill);
+  background-color: rgba(255, 255, 255, 0.04);
+  font-size: var(--site-base-size);
+  transition: border-color var(--site-transition), background-color var(--site-transition);
+}
+#contact li:hover { border-color: var(--site-sticky); background-color: rgba(255, 255, 255, 0.08); }
+#contact a { color: var(--site-sticky); font-weight: 600; text-decoration: none; }
+#contact a:hover { color: #fff; }
+#contact a:focus-visible { outline-color: var(--site-sticky); }
