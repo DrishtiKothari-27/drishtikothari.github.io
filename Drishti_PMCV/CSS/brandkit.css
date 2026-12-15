@@ -1,21 +1,21 @@
 
 :root{
   /* Brand palette */
-  --site-primary: #B0125B; /* EDIT: Primary colour "Raspberry"; buttons, links, accent bars, active dots */
-  --site-primary-hover: #8E0E4A; /* EDIT: "Raspberry Dark"; hover colour for buttons and links */
-  --site-primary-active: #6F0B3A; /* EDIT: pressed/selected primary button colour (a step darker than Raspberry Dark) */
-  --site-primary-rgb: 176, 18, 91; /* EDIT: RGB channels matching --site-primary; opacity backgrounds, borders and focus effects */
-  --site-primary-hover-rgb: 142, 14, 74; /* EDIT: RGB channels matching --site-primary-hover */
-  --site-primary-soft: #FCE4F0; /* EDIT: Tertiary colour "Petal"; current-role highlight, shaded surfaces */
-  --site-sticky: #F7A8D0; /* EDIT: "Sticky"; decoration only (photo frame, hero glow, links on dark). Never put white text on it */
-  --site-sticky-rgb: 247, 168, 208; /* EDIT: RGB channels matching --site-sticky */
-  --site-secondary: #2A1520; /* EDIT: Secondary colour "Plum Ink"; headings, body text, secondary buttons, contact section */
-  --site-secondary-hover: #3D2030; /* EDIT: hover state for secondary buttons and links */
-  --site-secondary-active: #1C0D15; /* EDIT: pressed/selected secondary buttons */
-  --site-secondary-rgb: 42, 21, 32; /* EDIT: RGB channels matching --site-secondary; shadows and translucent utilities */
+  --site-primary: #B0125B; /* Primary colour "Raspberry"; buttons, links, accent bars, active dots */
+  --site-primary-hover: #8E0E4A; /* "Raspberry Dark"; hover colour for buttons and links */
+  --site-primary-active: #6F0B3A; /* pressed/selected primary button colour (a step darker than Raspberry Dark) */
+  --site-primary-rgb: 176, 18, 91; /* RGB channels matching --site-primary; opacity backgrounds, borders and focus effects */
+  --site-primary-hover-rgb: 142, 14, 74; /* RGB channels matching --site-primary-hover */
+  --site-primary-soft: #FCE4F0; /* Tertiary colour "Petal"; current-role highlight, shaded surfaces */
+  --site-sticky: #F7A8D0; /* "Sticky"; decoration only (photo frame, hero glow, links on dark). Never put white text on it */
+  --site-sticky-rgb: 247, 168, 208; /* RGB channels matching --site-sticky */
+  --site-secondary: #2A1520; /* Secondary colour "Plum Ink"; headings, body text, secondary buttons, contact section */
+  --site-secondary-hover: #3D2030; /* hover state for secondary buttons and links */
+  --site-secondary-active: #1C0D15; /* pressed/selected secondary buttons */
+  --site-secondary-rgb: 42, 21, 32; /* RGB channels matching --site-secondary; shadows and translucent utilities */
 
 
-/* Fonts and sizing (1rem = 16px) */
+/* Fonts and sizing */
   --site-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; /* EDIT: Inter; body text, small text and buttons */
   --site-heading-font: "DM Serif Display", Georgia, "Times New Roman", serif; /* EDIT: DM Serif Display; Display, H1-H6 numbers and navbar brand */
   --site-subheading-font: var(--site-font); /* EDIT: font for H3–H6 (brand: Inter Semi Bold) */
@@ -145,6 +145,7 @@ section {
   scroll-margin-top: var(--site-nav-height); /* anchor links land below the sticky navbar */
 }
 section + section { border-top: 1px solid var(--site-border); }
+
 /* Section title accent bar under every h2 except the hero greeting. EDIT HERE: width/height of the bar. */
 section:not([id="hero section"]) h2::after {
   content: "";
@@ -155,6 +156,7 @@ section:not([id="hero section"]) h2::after {
   border-radius: var(--site-radius-pill);
   background-color: var(--site-primary);
 }
+
 /* Intro sentence under each section title. */
 section h2 + p {
   max-width: 60ch;
@@ -233,10 +235,11 @@ section h2 + p {
   line-height: var(--site-line-height);
   color: var(--site-text);
 }
-/* Photo: portrait crop with an offset frame in Sticky (decoration only) */
+/* Hero section Photo: portrait crop with an offset frame in Sticky (decoration only) */
 [id="hero section"] img {
   display: block;
   width: 100%;
+  height: auto;
   max-width: 26rem;
   aspect-ratio: 4 / 5;
   object-fit: cover;
